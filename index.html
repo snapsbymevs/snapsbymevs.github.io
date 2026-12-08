@@ -106,6 +106,8 @@ a{
 .photo:nth-child(3n+2){max-width:590px}
 .photo:nth-child(3n+3){max-width:850px}
 
+.photo a{cursor:zoom-in}
+
 .empty{
     text-align:center;
     padding:80px 15px;
@@ -123,82 +125,12 @@ footer{
 
 footer a{text-decoration:underline}
 
-.demo{
-    font-size:12px;
-    color:var(--muted);
-    text-align:center;
-    margin:35px 0 0
-}
-
-.sample{
-    aspect-ratio:3/4;
-    position:relative;
-    overflow:hidden;
-    background:linear-gradient(
-        150deg,#c5c3b8,#595b58 65%,#292c2b
-    )
-}
-
-.sample.wide{
-    aspect-ratio:3/2;
-    background:linear-gradient(
-        160deg,#b3b2ac 5%,#797b77 50%,
-        #2d3231 51%,#171a1a
-    )
-}
-
-.sample.square{
-    aspect-ratio:1/1;
-    background:linear-gradient(
-        135deg,#a9a9a0,#444743 55%,#191c1a
-    )
-}
-
-.sample:after{
-    content:'PREVIEW · YOUR PIXELFED PHOTOGRAPH';
-    position:absolute;
-    bottom:20px;
-    left:20px;
-    color:#f4f1ea;
-    font-size:10px;
-    letter-spacing:.17em
-}
-
-.sample:before{
-    content:'';
-    position:absolute;
-    width:25%;
-    height:70%;
-    bottom:0;
-    left:40%;
-    background:linear-gradient(#292d2d,#111);
-    clip-path:polygon(
-        35% 0,65% 0,83% 17%,72% 52%,
-        90% 100%,10% 100%,28% 52%,17% 17%
-    );
-    opacity:.65
-}
-
-.sample.wide:before{
-    height:60%;
-    left:62%;
-    width:12%
-}
-
-@media(max-width:600px){
-    header{padding:20px}
-    .right{gap:12px}
-    .gallery{padding-top:30px}
-    .photo{margin-bottom:75px}
-    .photo figcaption{font-size:11px}
-}
-
-
-/* MEVS immersive gallery */
-
-.photo a{cursor:zoom-in}
-
 #return-book[hidden]{display:none}
+
+
+/* ==========================================
+   IMMERSIVE GALLERY
+   ========================================== */
 
 .viewer{
     position:fixed;
@@ -236,7 +168,8 @@ body.book-active{overflow:hidden}
 }
 
 .viewer button:focus-visible,
-.viewer input:focus-visible{
+.viewer input:focus-visible,
+.viewer select:focus-visible{
     outline:2px solid currentColor;
     outline-offset:2px
 }
@@ -293,7 +226,9 @@ body.book-active{overflow:hidden}
 }
 
 
-/* Finger-responsive photobook */
+/* ==========================================
+   PHOTOGRAPH LAYERS
+   ========================================== */
 
 .page-stage{
     position:relative;
@@ -356,6 +291,9 @@ body.book-active{overflow:hidden}
     will-change:opacity
 }
 
+
+/* Navigation arrows */
+
 .view-arrow{
     position:absolute;
     top:50%;
@@ -374,6 +312,9 @@ body.book-active{overflow:hidden}
 
 .view-arrow.prev{left:15px}
 .view-arrow.next{right:15px}
+
+
+/* Thumbnail selector */
 
 .selector-toggle{
     flex:none;
@@ -476,6 +417,11 @@ body.book-active{overflow:hidden}
     font-size:10px
 }
 
+
+/* ==========================================
+   SETTINGS MENU
+   ========================================== */
+
 .view-settings{
     position:absolute;
     top:calc(env(safe-area-inset-top) + 48px);
@@ -490,7 +436,7 @@ body.book-active{overflow:hidden}
     display:none;
     flex-direction:column;
     gap:10px;
-    min-width:220px;
+    min-width:240px;
     font-size:13px
 }
 
@@ -515,7 +461,31 @@ body.book-active{overflow:hidden}
     padding:9px
 }
 
-.viewer.light-view .view-count{color:#666}
+.view-settings select{
+    background:#393939;
+    color:#eee;
+    border:1px solid #555;
+    border-radius:7px;
+    padding:8px;
+    font:inherit;
+    cursor:pointer
+}
+
+.setting-divider{
+    height:1px;
+    background:#444;
+    margin:3px 0
+}
+
+.setting-note{
+    color:#aaa;
+    font-size:11px;
+    line-height:1.5
+}
+
+.viewer.light-view .view-count{
+    color:#666
+}
 
 .viewer.light-view .selector-toggle{
     color:#555!important
@@ -530,8 +500,25 @@ body.book-active{overflow:hidden}
     border-color:#111
 }
 
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+   ========================================== */
+
+@media(max-width:600px){
+
+    header{padding:20px}
+    .right{gap:12px}
+    .gallery{padding-top:30px}
+    .photo{margin-bottom:75px}
+    .photo figcaption{font-size:11px}
+
+}
+
 @media(hover:none){
+
     .view-arrow{display:none}
+
 }
 
 @media(orientation:landscape) and (max-height:650px){
@@ -558,7 +545,12 @@ body.book-active{overflow:hidden}
         min-height:20px
     }
 
-    .view-settings{top:37px}
+    .view-settings{
+        top:37px;
+        max-height:calc(100dvh - 50px);
+        overflow-y:auto
+    }
+
 }
 
 @media(max-width:440px){
@@ -580,10 +572,24 @@ body.book-active{overflow:hidden}
     .view-selector{
         height:clamp(100px,17dvh,135px)
     }
+
+    header{padding:16px}
+
+    .right{gap:8px}
+
+    header button{
+        font-size:11px;
+        padding:8px 10px
+    }
+
 }
 
 @media(prefers-reduced-motion:reduce){
+
     html{scroll-behavior:auto}
+
+    body{transition:none}
+
 }
 
 </style>
@@ -616,41 +622,19 @@ body.book-active{overflow:hidden}
 
 </header>
 
-<main id="top">
 
-    <div id="demo" class="demo">
-        Design preview — sample compositions, not your photographs
-    </div>
+<main id="top">
 
     <div class="gallery" id="gallery">
 
-        <figure class="photo">
-            <div class="sample"></div>
-            <figcaption>
-                <span>001 — An ordinary moment</span>
-                <span>Photography</span>
-            </figcaption>
-        </figure>
-
-        <figure class="photo">
-            <div class="sample wide"></div>
-            <figcaption>
-                <span>002 — In passing</span>
-                <span>Photography</span>
-            </figcaption>
-        </figure>
-
-        <figure class="photo">
-            <div class="sample square"></div>
-            <figcaption>
-                <span>003 — Between places</span>
-                <span>Photography</span>
-            </figcaption>
-        </figure>
+        <div class="empty">
+            Loading photographs...
+        </div>
 
     </div>
 
 </main>
+
 
 <footer>
 
@@ -730,6 +714,33 @@ body.book-active{overflow:hidden}
 
         </label>
 
+        <div class="setting-divider"></div>
+
+        <label>
+
+            Transition
+
+            <select id="transition-style">
+
+                <option value="auto">Auto</option>
+
+                <option value="page">Page turn</option>
+
+                <option value="fade">Crossfade</option>
+
+                <option value="instant">Instant</option>
+
+            </select>
+
+        </label>
+
+        <div class="setting-note" id="transition-note">
+
+            Desktop crossfade. Interactive page turns
+            when dragging or swiping.
+
+        </div>
+
     </div>
 
 
@@ -784,116 +795,93 @@ body.book-active{overflow:hidden}
 
 
 /* ==========================================
-   PAGE-TURN SETTINGS
+   ANIMATION SETTINGS
    ========================================== */
 
-// Finger-release animation speed
+// Interactive page-turn release speed.
 
 const PAGE_TURN_DURATION=550;
 
-// Arrow, keyboard, random and thumbnail speed
+// Automatic page-turn speed.
 
 const AUTO_TURN_DURATION=850;
 
-// Finger gesture settings
+// Desktop crossfade speed.
+
+const CROSSFADE_DURATION=300;
+
+// Gesture settings.
 
 const SWIPE_THRESHOLD=.35;
-
 const DRAG_DISTANCE=.8;
-
 const FLICK_VELOCITY=.45;
-
 const TURN_ANGLE=100;
-
 const MAX_SHADOW=.8;
 
 
-/* Website theme */
+/* ==========================================
+   ELEMENTS AND STATE
+   ========================================== */
 
-const themeButton=document.getElementById('theme');
+const $=id=>document.getElementById(id);
 
-function theme(d){
-
-    document.body.classList.toggle('dark',d);
-
-    themeButton.textContent=d?'☀ Light':'◐ Dark';
-
-    try{
-        localStorage.setItem('mevs-theme',d?'dark':'light')
-    }catch(e){}
-
-}
-
-theme((()=>{
-
-    try{
-        return localStorage.getItem('mevs-theme')!=='light'
-    }catch(e){
-        return true
-    }
-
-})());
-
-themeButton.onclick=()=>
-    theme(!document.body.classList.contains('dark'));
-
-
-/* Gallery elements */
-
-const gallery=document.getElementById('gallery'),
-      viewer=document.getElementById('viewer'),
-      stage=document.getElementById('page-stage'),
-      counter=document.getElementById('viewer-count'),
-      film=document.getElementById('viewer-film'),
-      settings=document.getElementById('view-settings');
+const gallery=$('gallery');
+const viewer=$('viewer');
+const stage=$('page-stage');
+const counter=$('viewer-count');
+const film=$('viewer-film');
+const settings=$('view-settings');
 
 let photos=[];
-
 let current=0;
-
 let shuffled=false;
-
 let previousFocus=null;
 
-
-/* Page-turn state */
-
 let dragging=false;
-
 let busy=false;
-
 let direction=0;
-
 let progress=0;
-
 let targetIndex=0;
 
 let pointerId=null;
-
 let startX=0;
-
 let startY=0;
-
 let lastX=0;
-
 let lastT=0;
-
 let velocity=0;
 
 let oldPage=null;
-
 let newPage=null;
-
 let pageShadow=null;
 
 let activeAnimation=null;
-
 let shadowAnimation=null;
-
 let turnToken=0;
 
 let preloadCache=new Map();
 
+
+/* ==========================================
+   SAVED PREFERENCES
+   ========================================== */
+
+function saved(k){
+
+    try{
+        return localStorage.getItem(k);
+    }catch(e){
+        return null;
+    }
+
+}
+
+function save(k,v){
+
+    try{
+        localStorage.setItem(k,v);
+    }catch(e){}
+
+}
 
 function reducedMotion(){
 
@@ -903,7 +891,6 @@ function reducedMotion(){
 
 }
 
-
 function wrapIndex(n){
 
     return ((n%photos.length)+photos.length)%photos.length;
@@ -911,7 +898,110 @@ function wrapIndex(n){
 }
 
 
-/* Render continuous scroll gallery */
+/* ==========================================
+   WEBSITE THEME
+   ========================================== */
+
+function theme(d){
+
+    document.body.classList.toggle('dark',d);
+
+    $('theme').textContent=d?'☀ Light':'◐ Dark';
+
+    save('mevs-theme',d?'dark':'light');
+
+}
+
+theme(saved('mevs-theme')!=='light');
+
+$('theme').onclick=()=>
+
+    theme(!document.body.classList.contains('dark'));
+
+
+/* ==========================================
+   TRANSITION PREFERENCES
+   ========================================== */
+
+let transitionStyle=saved('mevs-transition')||'auto';
+
+if(!['auto','page','fade','instant'].includes(transitionStyle)){
+
+    transitionStyle='auto';
+
+}
+
+function setTransitionStyle(style){
+
+    transitionStyle=style;
+
+    $('transition-style').value=style;
+
+    save('mevs-transition',style);
+
+    const notes={
+
+        auto:
+            'Desktop crossfade. Mobile page turns. Interactive page turns when dragging.',
+
+        page:
+            'Three-dimensional photobook page turns.',
+
+        fade:
+            'Gentle crossfade without rotation or movement.',
+
+        instant:
+            'Photographs change immediately without animation.'
+
+    };
+
+    $('transition-note').textContent=notes[style];
+
+}
+
+setTransitionStyle(transitionStyle);
+
+$('transition-style').onchange=e=>{
+
+    setTransitionStyle(e.target.value);
+
+};
+
+
+/* Determine which transition to use. */
+
+function getTransition(gesture=false){
+
+    if(reducedMotion())return 'instant';
+
+    if(transitionStyle!=='auto'){
+
+        return transitionStyle;
+
+    }
+
+    // Keep the finger-responsive page turn.
+
+    if(gesture)return 'page';
+
+    // Touch-first devices use page turns.
+
+    if(matchMedia('(hover:none) and (pointer:coarse)').matches){
+
+        return 'page';
+
+    }
+
+    // Desktop buttons and keyboard use crossfade.
+
+    return 'fade';
+
+}
+
+
+/* ==========================================
+   CONTINUOUS SCROLL GALLERY
+   ========================================== */
 
 function render(items){
 
@@ -923,11 +1013,11 @@ function render(items){
 
     items.forEach((p,i)=>{
 
-        let fig=document.createElement('figure');
+        const fig=document.createElement('figure');
 
         fig.className='photo';
 
-        let a=document.createElement('a');
+        const a=document.createElement('a');
 
         a.href=p.post_url||'https://pixelfed.social/mevs';
 
@@ -939,7 +1029,7 @@ function render(items){
 
         });
 
-        let img=document.createElement('img');
+        const img=document.createElement('img');
 
         img.src=p.image;
 
@@ -949,10 +1039,12 @@ function render(items){
 
         a.append(img);
 
-        let cap=document.createElement('figcaption');
+        const cap=document.createElement('figcaption');
 
         cap.textContent=
+
             String(items.length-i).padStart(3,'0')
+
             +(p.caption?' — '+p.caption:'');
 
         fig.append(a,cap);
@@ -961,30 +1053,30 @@ function render(items){
 
     });
 
-    document.getElementById('demo').hidden=true;
-
     buildSelector();
 
-    // Continuous scroll remains the default.
+    // Continuous scroll is the default view.
 
-    document.getElementById('return-book').hidden=false;
+    $('return-book').hidden=false;
 
 }
 
 
-/* Thumbnail selector */
+/* ==========================================
+   THUMBNAIL SELECTOR
+   ========================================== */
 
 function buildSelector(){
 
     film.replaceChildren();
 
-    let order=photos.map((_,i)=>i);
+    const order=photos.map((_,i)=>i);
 
     if(shuffled){
 
         for(let i=order.length-1;i>0;i--){
 
-            let j=Math.floor(Math.random()*(i+1));
+            const j=Math.floor(Math.random()*(i+1));
 
             [order[i],order[j]]=[order[j],order[i]];
 
@@ -994,18 +1086,21 @@ function buildSelector(){
 
     order.forEach(i=>{
 
-        let b=document.createElement('button');
+        const b=document.createElement('button');
 
         b.dataset.index=i;
 
         b.type='button';
 
         b.setAttribute(
+
             'aria-label',
+
             'Photo '+(photos.length-i)
+
         );
 
-        let im=document.createElement('img');
+        const im=document.createElement('img');
 
         im.src=photos[i].image;
 
@@ -1013,7 +1108,7 @@ function buildSelector(){
 
         im.loading='lazy';
 
-        let n=document.createElement('small');
+        const n=document.createElement('small');
 
         n.textContent=photos.length-i;
 
@@ -1029,12 +1124,11 @@ function buildSelector(){
 
 }
 
-
 function updateSelection(){
 
     film.querySelectorAll('button').forEach(b=>{
 
-        let on=Number(b.dataset.index)===current;
+        const on=Number(b.dataset.index)===current;
 
         b.classList.toggle('selected',on);
 
@@ -1043,7 +1137,6 @@ function updateSelection(){
     });
 
 }
-
 
 function centerSelection(){
 
@@ -1059,11 +1152,12 @@ function centerSelection(){
 
 }
 
-
 function updateCounter(){
 
     counter.textContent=
+
         String(photos.length-current).padStart(2,'0')
+
         +' / '+photos.length;
 
     updateSelection();
@@ -1077,7 +1171,9 @@ function updateCounter(){
 }
 
 
-/* Image preloading */
+/* ==========================================
+   IMAGE PRELOADING
+   ========================================== */
 
 function preloadImage(index){
 
@@ -1091,7 +1187,7 @@ function preloadImage(index){
 
     }
 
-    let img=new Image();
+    const img=new Image();
 
     img.decoding='async';
 
@@ -1103,16 +1199,15 @@ function preloadImage(index){
 
 }
 
-
 function preloadNeighbours(){
 
     if(photos.length<2)return;
 
-    let keep=new Set();
+    const keep=new Set();
 
     for(let offset=-2;offset<=2;offset++){
 
-        let i=wrapIndex(current+offset);
+        const i=wrapIndex(current+offset);
 
         keep.add(i);
 
@@ -1120,7 +1215,7 @@ function preloadNeighbours(){
 
     }
 
-    for(let key of preloadCache.keys()){
+    for(const key of preloadCache.keys()){
 
         if(!keep.has(key)){
 
@@ -1133,17 +1228,17 @@ function preloadNeighbours(){
 }
 
 
-/* Create a photograph layer */
+/* Create an individual photograph layer. */
 
 function createPage(index){
 
-    let p=photos[index];
+    const p=photos[index];
 
-    let page=document.createElement('div');
+    const page=document.createElement('div');
 
     page.className='photo-page';
 
-    let img=document.createElement('img');
+    const img=document.createElement('img');
 
     img.src=p.image;
 
@@ -1160,11 +1255,11 @@ function createPage(index){
 }
 
 
-/* Wait until a photograph is ready */
+/* Wait for the photograph to be ready. */
 
 async function preparePage(page){
 
-    let img=page.querySelector('img');
+    const img=page.querySelector('img');
 
     if(img.decode){
 
@@ -1186,13 +1281,9 @@ async function preparePage(page){
 
         await new Promise(resolve=>{
 
-            img.addEventListener(
-                'load',resolve,{once:true}
-            );
+            img.addEventListener('load',resolve,{once:true});
 
-            img.addEventListener(
-                'error',resolve,{once:true}
-            );
+            img.addEventListener('error',resolve,{once:true});
 
         });
 
@@ -1203,36 +1294,28 @@ async function preparePage(page){
 }
 
 
-/* Reset page-turn state */
+/* ==========================================
+   RESET AND CANCEL ANIMATIONS
+   ========================================== */
 
 function resetTurnState(){
 
     dragging=false;
-
     busy=false;
-
     direction=0;
-
     progress=0;
-
     pointerId=null;
 
     oldPage=null;
-
     newPage=null;
-
     pageShadow=null;
 
     activeAnimation=null;
-
     shadowAnimation=null;
 
     stage.classList.remove('dragging');
 
 }
-
-
-/* Cancel any active gesture or animation */
 
 function cancelTurn(){
 
@@ -1266,21 +1349,15 @@ function cancelTurn(){
 
     }
 
-    if(newPage){
+    if(newPage)newPage.remove();
 
-        newPage.remove();
-
-    }
-
-    if(pageShadow){
-
-        pageShadow.remove();
-
-    }
+    if(pageShadow)pageShadow.remove();
 
     if(oldPage){
 
         oldPage.style.transform='none';
+
+        oldPage.style.opacity='1';
 
         oldPage.classList.remove('turning');
 
@@ -1291,7 +1368,7 @@ function cancelTurn(){
 }
 
 
-/* Display a photograph without animation */
+/* Display immediately without animation. */
 
 function displayPhoto(index){
 
@@ -1310,23 +1387,17 @@ function displayPhoto(index){
 }
 
 
-/* Prepare two overlapping pages */
+/* ==========================================
+   INTERACTIVE PAGE TURN
+   ========================================== */
 
 function setupTurn(d,index,preparedPage=null){
 
     if(photos.length<2)return false;
 
-    if(newPage){
+    if(newPage)newPage.remove();
 
-        newPage.remove();
-
-    }
-
-    if(pageShadow){
-
-        pageShadow.remove();
-
-    }
+    if(pageShadow)pageShadow.remove();
 
     oldPage=stage.lastElementChild;
 
@@ -1347,6 +1418,7 @@ function setupTurn(d,index,preparedPage=null){
     oldPage.classList.add('turning');
 
     oldPage.style.transformOrigin=
+
         direction>0?'left center':'right center';
 
     pageShadow=document.createElement('div');
@@ -1354,8 +1426,11 @@ function setupTurn(d,index,preparedPage=null){
     pageShadow.className='page-shadow';
 
     pageShadow.style.background=
+
         direction>0
+
         ?'linear-gradient(90deg,#0009,transparent)'
+
         :'linear-gradient(270deg,#0009,transparent)';
 
     oldPage.append(pageShadow);
@@ -1367,31 +1442,26 @@ function setupTurn(d,index,preparedPage=null){
 }
 
 
-/* Match the page angle to finger movement */
+/* Match the page angle to the finger. */
 
 function paintTurn(p){
 
     progress=Math.max(0,Math.min(1,p));
 
-    if(!oldPage)return;
-
-    if(reducedMotion())return;
+    if(!oldPage||reducedMotion())return;
 
     oldPage.style.transform=
+
         'rotateY('+(-direction*TURN_ANGLE*progress)+'deg)';
 
     pageShadow.style.opacity=
+
         String(progress*MAX_SHADOW);
 
 }
 
 
-/* ==========================================
-   COMPLETE OR REVERSE THE PAGE TURN
-
-   Automatic turns use a separate speed
-   and easing curve from finger gestures.
-   ========================================== */
+/* Finish or reverse the page turn. */
 
 function finishTurn(commit,automatic=false){
 
@@ -1409,32 +1479,29 @@ function finishTurn(commit,automatic=false){
 
     stage.classList.remove('dragging');
 
-    let token=++turnToken;
+    const token=++turnToken;
 
-    let from=progress;
+    const from=progress;
 
-    let target=commit?1:0;
+    const target=commit?1:0;
 
+    const duration=automatic
 
-    // Automatic page turns are slower and smoother.
+        ?AUTO_TURN_DURATION
 
-    let duration=automatic
+        :Math.max(
 
-        ? AUTO_TURN_DURATION
-
-        : Math.max(
             110,
+
             PAGE_TURN_DURATION*Math.abs(target-from)
+
         );
 
+    const easing=automatic
 
-    // Separate easing for automatic and finger turns.
+        ?'ease-in-out'
 
-    let easing=automatic
-
-        ? 'ease-in-out'
-
-        : 'cubic-bezier(.2,.65,.3,1)';
+        :'cubic-bezier(.2,.65,.3,1)';
 
 
     function complete(){
@@ -1461,17 +1528,9 @@ function finishTurn(commit,automatic=false){
 
         }
 
-        if(activeAnimation){
+        if(activeAnimation)activeAnimation.cancel();
 
-            activeAnimation.cancel();
-
-        }
-
-        if(shadowAnimation){
-
-            shadowAnimation.cancel();
-
-        }
+        if(shadowAnimation)shadowAnimation.cancel();
 
         resetTurnState();
 
@@ -1482,13 +1541,7 @@ function finishTurn(commit,automatic=false){
     }
 
 
-    if(
-
-        reducedMotion()||
-
-        typeof oldPage.animate!=='function'
-
-    ){
+    if(reducedMotion()||typeof oldPage.animate!=='function'){
 
         complete();
 
@@ -1504,8 +1557,11 @@ function finishTurn(commit,automatic=false){
             {
 
                 transform:
+
                     'rotateY('+
+
                     (-direction*TURN_ANGLE*from)+
+
                     'deg)'
 
             },
@@ -1513,8 +1569,11 @@ function finishTurn(commit,automatic=false){
             {
 
                 transform:
+
                     'rotateY('+
+
                     (-direction*TURN_ANGLE*target)+
+
                     'deg)'
 
             }
@@ -1556,31 +1615,127 @@ function finishTurn(commit,automatic=false){
 
     );
 
+    activeAnimation.onfinish=complete;
+
+}
+
+
+/* ==========================================
+   DESKTOP CROSSFADE
+
+   No rotation.
+   No zooming.
+   No sliding.
+   ========================================== */
+
+function crossfadeTo(index,preparedPage){
+
+    oldPage=stage.lastElementChild;
+
+    if(!oldPage){
+
+        displayPhoto(index);
+
+        return;
+
+    }
+
+    busy=true;
+
+    const token=++turnToken;
+
+    newPage=preparedPage||createPage(index);
+
+    newPage.setAttribute('aria-hidden','true');
+
+    // Place the incoming image underneath.
+
+    stage.insertBefore(newPage,oldPage);
+
+    oldPage.style.transform='none';
+
+    oldPage.style.opacity='1';
+
+
+    function complete(){
+
+        if(token!==turnToken)return;
+
+        oldPage.remove();
+
+        newPage.removeAttribute('aria-hidden');
+
+        current=index;
+
+        if(activeAnimation)activeAnimation.cancel();
+
+        resetTurnState();
+
+        updateCounter();
+
+        preloadNeighbours();
+
+    }
+
+
+    if(reducedMotion()||typeof oldPage.animate!=='function'){
+
+        complete();
+
+        return;
+
+    }
+
+
+    // Fade the outgoing image to reveal the next.
+
+    activeAnimation=oldPage.animate(
+
+        [
+
+            {opacity:1},
+
+            {opacity:0}
+
+        ],
+
+        {
+
+            duration:CROSSFADE_DURATION,
+
+            easing:'ease-in-out',
+
+            fill:'forwards'
+
+        }
+
+    );
 
     activeAnimation.onfinish=complete;
 
 }
 
 
-/* Button, keyboard and thumbnail navigation */
+/* ==========================================
+   AUTOMATIC NAVIGATION
 
-async function showPhoto(n){
+   Arrow buttons, keyboard, thumbnails
+   and random photograph selection.
+   ========================================== */
+
+async function showPhoto(n,gesture=false){
 
     if(!photos.length||busy||dragging)return;
 
-    let next=wrapIndex(n);
+    const next=wrapIndex(n);
 
     if(next===current)return;
 
-    if(
+    const mode=getTransition(gesture);
 
-        !stage.lastElementChild||
+    if(!stage.lastElementChild||
 
-        !viewer.classList.contains('open')||
-
-        reducedMotion()
-
-    ){
+       !viewer.classList.contains('open')){
 
         displayPhoto(next);
 
@@ -1590,13 +1745,13 @@ async function showPhoto(n){
 
     busy=true;
 
-    let token=++turnToken;
+    const token=++turnToken;
 
-    let d=n>current?1:-1;
+    const d=n>current?1:-1;
 
-    let preparedPage=createPage(next);
+    const preparedPage=createPage(next);
 
-    let ready=await preparePage(preparedPage);
+    const ready=await preparePage(preparedPage);
 
     if(token!==turnToken)return;
 
@@ -1608,6 +1763,39 @@ async function showPhoto(n){
 
     }
 
+
+    // Instant transition.
+
+    if(mode==='instant'){
+
+        stage.replaceChildren(preparedPage);
+
+        current=next;
+
+        resetTurnState();
+
+        updateCounter();
+
+        preloadNeighbours();
+
+        return;
+
+    }
+
+
+    // Gentle crossfade.
+
+    if(mode==='fade'){
+
+        crossfadeTo(next,preparedPage);
+
+        return;
+
+    }
+
+
+    // Automatic page turn.
+
     if(!setupTurn(d,next,preparedPage)){
 
         busy=false;
@@ -1618,14 +1806,16 @@ async function showPhoto(n){
 
     paintTurn(0);
 
-    // True enables the slower automatic animation.
-
     finishTurn(true,true);
 
 }
 
 
-/* Responsive finger and mouse dragging */
+/* ==========================================
+   RESPONSIVE FINGER AND MOUSE DRAGGING
+   ========================================== */
+
+let gestureMode='page';
 
 stage.addEventListener('pointerdown',e=>{
 
@@ -1646,6 +1836,8 @@ stage.addEventListener('pointerdown',e=>{
     dragging=true;
 
     pointerId=e.pointerId;
+
+    gestureMode=getTransition(true);
 
     startX=e.clientX;
 
@@ -1676,13 +1868,13 @@ stage.addEventListener('pointermove',e=>{
 
     if(!dragging||e.pointerId!==pointerId)return;
 
-    let dx=e.clientX-startX;
+    const dx=e.clientX-startX;
 
-    let dy=e.clientY-startY;
+    const dy=e.clientY-startY;
 
-    let now=performance.now();
+    const now=performance.now();
 
-    let dt=now-lastT;
+    const dt=now-lastT;
 
     if(dt>0){
 
@@ -1695,7 +1887,7 @@ stage.addEventListener('pointermove',e=>{
     lastT=now;
 
 
-    // Ignore small accidental movements.
+    // Ignore small or predominantly vertical movements.
 
     if(!direction){
 
@@ -1705,13 +1897,26 @@ stage.addEventListener('pointermove',e=>{
 
     }
 
+    const d=dx<0?1:-1;
 
-    // Determine the direction of the page turn.
-
-    let d=dx<0?1:-1;
+    const width=Math.max(1,stage.clientWidth);
 
 
-    // Returning to the starting point restores the page.
+    // Crossfade and instant modes do not rotate
+    // while the finger is moving.
+
+    if(gestureMode!=='page'){
+
+        direction=d;
+
+        progress=Math.min(1,Math.abs(dx)/(width*DRAG_DISTANCE));
+
+        return;
+
+    }
+
+
+    // Restore the page when returning to the start.
 
     if(Math.abs(dx)<3&&direction){
 
@@ -1722,7 +1927,7 @@ stage.addEventListener('pointermove',e=>{
     }
 
 
-    // Allow the user to reverse direction mid-gesture.
+    // Allow reversal during the gesture.
 
     if(d!==direction){
 
@@ -1731,18 +1936,18 @@ stage.addEventListener('pointermove',e=>{
     }
 
 
-    // The page follows the finger directly.
+    // Match the page turn to finger movement.
 
-    let width=Math.max(1,stage.clientWidth);
+    paintTurn(
 
-    let p=Math.abs(dx)/(width*DRAG_DISTANCE);
+        Math.abs(dx)/(width*DRAG_DISTANCE)
 
-    paintTurn(p);
+    );
 
 });
 
 
-/* Release the page */
+/* Release the photograph. */
 
 stage.addEventListener('pointerup',e=>{
 
@@ -1750,11 +1955,15 @@ stage.addEventListener('pointerup',e=>{
 
     dragging=false;
 
-    let dx=e.clientX-startX;
+    const dx=e.clientX-startX;
 
-    let width=Math.max(1,stage.clientWidth);
+    const dy=e.clientY-startY;
 
-    let id=pointerId;
+    const width=Math.max(1,stage.clientWidth);
+
+    const id=pointerId;
+
+    const finalDirection=dx<0?1:-1;
 
     pointerId=null;
 
@@ -1768,47 +1977,76 @@ stage.addEventListener('pointerup',e=>{
 
     }catch(e){}
 
+    stage.classList.remove('dragging');
 
-    // A very quick swipe may end before pointermove fires.
 
-    if(!oldPage){
+    const horizontal=
 
-        if(Math.abs(dx)>=width*SWIPE_THRESHOLD){
+        Math.abs(dx)>Math.abs(dy)*1.2;
 
-            let d=dx<0?1:-1;
+    const flick=
 
-            if(setupTurn(d,current+d)){
+        performance.now()-lastT<100&&
 
-                paintTurn(
-                    Math.abs(dx)/(width*DRAG_DISTANCE)
-                );
+        velocity*finalDirection<-FLICK_VELOCITY&&
 
-                let token=++turnToken;
+        Math.abs(dx)>width*.048;
 
-                busy=true;
+    const commit=
 
-                preparePage(newPage).then(ready=>{
+        horizontal&&
 
-                    if(token!==turnToken)return;
+        (
 
-                    finishTurn(ready,false);
+            Math.abs(dx)>=width*SWIPE_THRESHOLD||
 
-                });
+            flick
 
-            }
+        );
+
+
+    // Crossfade or instant swipe navigation.
+
+    if(gestureMode!=='page'){
+
+        resetTurnState();
+
+        if(commit){
+
+            showPhoto(current+finalDirection,true);
 
         }
-
-        stage.classList.remove('dragging');
 
         return;
 
     }
 
 
-    // Keep the final position consistent with the finger.
+    // Handle a swipe that ended before a page
+    // layer could be created.
 
-    let finalDirection=dx<0?1:-1;
+    if(!oldPage){
+
+        if(!commit){
+
+            resetTurnState();
+
+            return;
+
+        }
+
+        if(!setupTurn(finalDirection,current+finalDirection)){
+
+            resetTurnState();
+
+            return;
+
+        }
+
+    }
+
+
+    // Keep the final page position consistent.
 
     if(Math.abs(dx)>=3&&finalDirection!==direction){
 
@@ -1816,26 +2054,14 @@ stage.addEventListener('pointerup',e=>{
 
     }
 
-    paintTurn(Math.abs(dx)/(width*DRAG_DISTANCE));
+    paintTurn(
+
+        Math.abs(dx)/(width*DRAG_DISTANCE)
+
+    );
 
 
-    // Detect quick flicks as well as deliberate long drags.
-
-    let flick=
-
-        performance.now()-lastT<100&&
-
-        velocity*direction<-FLICK_VELOCITY&&
-
-        progress>.06;
-
-
-    let commit=
-
-        Math.abs(dx)>=width*SWIPE_THRESHOLD||
-
-        flick;
-
+    // Short drags return to the original photograph.
 
     if(!commit){
 
@@ -1846,9 +2072,9 @@ stage.addEventListener('pointerup',e=>{
     }
 
 
-    // Ensure the incoming photograph is ready.
+    // Complete the turn when the next image is ready.
 
-    let token=++turnToken;
+    const token=++turnToken;
 
     busy=true;
 
@@ -1863,7 +2089,7 @@ stage.addEventListener('pointerup',e=>{
 });
 
 
-/* Cancel interrupted gestures */
+/* Handle interrupted gestures. */
 
 function cancelGesture(){
 
@@ -1894,7 +2120,9 @@ stage.addEventListener('lostpointercapture',cancelGesture);
 stage.addEventListener('contextmenu',e=>e.preventDefault());
 
 
-/* Open immersive gallery */
+/* ==========================================
+   OPEN AND CLOSE GALLERY
+   ========================================== */
 
 function openViewer(n){
 
@@ -1906,16 +2134,13 @@ function openViewer(n){
 
     document.body.classList.add('book-active');
 
-    document.getElementById('return-book').hidden=true;
+    $('return-book').hidden=true;
 
     displayPhoto(n);
 
     viewer.focus();
 
 }
-
-
-/* Return to continuous scroll */
 
 function closeViewer(){
 
@@ -1927,12 +2152,13 @@ function closeViewer(){
 
     settings.classList.remove('open');
 
-    document.getElementById('view-settings-toggle')
+    $('view-settings-toggle')
+
         .setAttribute('aria-expanded','false');
 
     document.body.classList.remove('book-active');
 
-    document.getElementById('return-book').hidden=false;
+    $('return-book').hidden=false;
 
     if(document.fullscreenElement){
 
@@ -1953,22 +2179,26 @@ function closeViewer(){
 }
 
 
-/* Gallery navigation */
+/* ==========================================
+   GALLERY NAVIGATION
+   ========================================== */
 
-document.getElementById('return-book').onclick=()=>
+$('return-book').onclick=()=>
+
     openViewer(current);
 
-document.getElementById('viewer-close').onclick=
-    closeViewer;
+$('viewer-close').onclick=closeViewer;
 
-document.getElementById('viewer-prev').onclick=()=>
+$('viewer-prev').onclick=()=>
+
     showPhoto(current-1);
 
-document.getElementById('viewer-next').onclick=()=>
+$('viewer-next').onclick=()=>
+
     showPhoto(current+1);
 
 
-document.getElementById('viewer-random').onclick=()=>{
+$('viewer-random').onclick=()=>{
 
     if(photos.length<2||busy||dragging)return;
 
@@ -1981,18 +2211,24 @@ document.getElementById('viewer-random').onclick=()=>{
 };
 
 
-/* Show or hide thumbnails */
+/* ==========================================
+   THUMBNAIL CONTROLS
+   ========================================== */
 
-document.getElementById('viewer-strip-toggle').onclick=e=>{
+$('viewer-strip-toggle').onclick=e=>{
 
-    let hidden=viewer.classList.toggle('selector-hidden');
+    const hidden=viewer.classList.toggle('selector-hidden');
 
-    document.getElementById('selector-label').textContent=
+    $('selector-label').textContent=
+
         hidden?'Show photos':'Hide photos';
 
     e.currentTarget.setAttribute(
+
         'aria-expanded',
+
         String(!hidden)
+
     );
 
     if(!hidden)centerSelection();
@@ -2000,27 +2236,12 @@ document.getElementById('viewer-strip-toggle').onclick=e=>{
 };
 
 
-/* Settings menu */
-
-document.getElementById('view-settings-toggle').onclick=e=>{
-
-    let opened=settings.classList.toggle('open');
-
-    e.currentTarget.setAttribute(
-        'aria-expanded',
-        String(opened)
-    );
-
-};
-
-
-/* Shuffle thumbnail order */
-
-document.getElementById('viewer-shuffle').onclick=e=>{
+$('viewer-shuffle').onclick=e=>{
 
     shuffled=!shuffled;
 
     e.currentTarget.textContent=
+
         shuffled?'↕ Restore order':'⇄ Shuffle thumbnails';
 
     buildSelector();
@@ -2030,9 +2251,17 @@ document.getElementById('viewer-shuffle').onclick=e=>{
 };
 
 
-/* Thumbnail size */
+/* Thumbnail size preference. */
 
-document.getElementById('thumb-size').oninput=e=>
+let thumbSize=Number(saved('mevs-thumb-size'))||78;
+
+thumbSize=Math.max(52,Math.min(160,thumbSize));
+
+$('thumb-size').value=thumbSize;
+
+viewer.style.setProperty('--thumb',thumbSize+'px');
+
+$('thumb-size').oninput=e=>{
 
     viewer.style.setProperty(
 
@@ -2042,36 +2271,31 @@ document.getElementById('thumb-size').oninput=e=>
 
     );
 
+    save('mevs-thumb-size',e.target.value);
 
-/* Saved settings */
-
-function saved(k){
-
-    try{
-
-        return localStorage.getItem(k);
-
-    }catch(e){
-
-        return null;
-
-    }
-
-}
+};
 
 
-function save(k,v){
+/* ==========================================
+   SETTINGS MENU
+   ========================================== */
 
-    try{
+$('view-settings-toggle').onclick=e=>{
 
-        localStorage.setItem(k,v);
+    const opened=settings.classList.toggle('open');
 
-    }catch(e){}
+    e.currentTarget.setAttribute(
 
-}
+        'aria-expanded',
+
+        String(opened)
+
+    );
+
+};
 
 
-/* Viewer background */
+/* Viewer background. */
 
 let light=saved('mevs-view-bg')==='light';
 
@@ -2081,7 +2305,8 @@ function setViewerTheme(v){
 
     viewer.classList.toggle('light-view',v);
 
-    document.getElementById('viewer-theme').textContent=
+    $('viewer-theme').textContent=
+
         v?'◐ Dark background':'◐ Light background';
 
     save('mevs-view-bg',v?'light':'dark');
@@ -2090,12 +2315,12 @@ function setViewerTheme(v){
 
 setViewerTheme(light);
 
-document.getElementById('viewer-theme').onclick=()=>
+$('viewer-theme').onclick=()=>
 
     setViewerTheme(!light);
 
 
-/* Fit or fill photograph */
+/* Fit or fill photograph. */
 
 let fill=saved('mevs-fit')==='fill';
 
@@ -2105,7 +2330,8 @@ function setFit(v){
 
     viewer.classList.toggle('fill-image',v);
 
-    document.getElementById('fit-toggle').textContent=
+    $('fit-toggle').textContent=
+
         v?'▣ Fill (cropped)':'⛶ Fit entire image';
 
     save('mevs-fit',v?'fill':'fit');
@@ -2114,14 +2340,16 @@ function setFit(v){
 
 setFit(fill);
 
-document.getElementById('fit-toggle').onclick=()=>
+$('fit-toggle').onclick=()=>
 
     setFit(!fill);
 
 
-/* Fullscreen */
+/* ==========================================
+   FULLSCREEN
+   ========================================== */
 
-document.getElementById('viewer-full').onclick=async()=>{
+$('viewer-full').onclick=async()=>{
 
     try{
 
@@ -2140,7 +2368,9 @@ document.getElementById('viewer-full').onclick=async()=>{
 };
 
 
-/* Keyboard navigation */
+/* ==========================================
+   KEYBOARD NAVIGATION
+   ========================================== */
 
 document.addEventListener('keydown',e=>{
 
@@ -2152,7 +2382,8 @@ document.addEventListener('keydown',e=>{
 
             settings.classList.remove('open');
 
-            document.getElementById('view-settings-toggle')
+            $('view-settings-toggle')
+
                 .setAttribute('aria-expanded','false');
 
         }else{
@@ -2161,9 +2392,15 @@ document.addEventListener('keydown',e=>{
 
         }
 
+        return;
+
     }
 
-    if(e.target.tagName==='INPUT')return;
+    if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)){
+
+        return;
+
+    }
 
     if(e.key==='ArrowLeft'){
 
@@ -2184,13 +2421,15 @@ document.addEventListener('keydown',e=>{
 });
 
 
-/* Load photographs */
+/* ==========================================
+   LOAD PHOTOGRAPHS
+   ========================================== */
 
 fetch('./photos.json',{cache:'no-store'})
 
     .then(r=>{
 
-        if(!r.ok)throw Error('No photos yet');
+        if(!r.ok)throw Error('Unable to load photographs');
 
         return r.json();
 
@@ -2202,11 +2441,23 @@ fetch('./photos.json',{cache:'no-store'})
 
             render(data);
 
+        }else{
+
+            gallery.innerHTML=
+
+                '<div class="empty">No photographs available yet.</div>';
+
         }
 
     })
 
-    .catch(()=>{});
+    .catch(()=>{
+
+        gallery.innerHTML=
+
+            '<div class="empty">Unable to load photographs. Please try again later.</div>';
+
+    });
 
 
 </script>
