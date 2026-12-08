@@ -783,9 +783,19 @@ body.book-active{overflow:hidden}
 <script>
 
 
-/* Page-turn settings */
+/* ==========================================
+   PAGE-TURN SETTINGS
+   ========================================== */
+
+// Finger-release animation speed
 
 const PAGE_TURN_DURATION=550;
+
+// Arrow, keyboard, random and thumbnail speed
+
+const AUTO_TURN_DURATION=850;
+
+// Finger gesture settings
 
 const SWIPE_THRESHOLD=.35;
 
@@ -1228,6 +1238,8 @@ function cancelTurn(){
 
     turnToken++;
 
+    dragging=false;
+
     if(activeAnimation){
 
         activeAnimation.cancel();
@@ -1374,9 +1386,14 @@ function paintTurn(p){
 }
 
 
-/* Complete or reverse the page turn */
+/* ==========================================
+   COMPLETE OR REVERSE THE PAGE TURN
 
-function finishTurn(commit){
+   Automatic turns use a separate speed
+   and easing curve from finger gestures.
+   ========================================== */
+
+function finishTurn(commit,automatic=false){
 
     if(!oldPage){
 
@@ -1398,13 +1415,26 @@ function finishTurn(commit){
 
     let target=commit?1:0;
 
-    let duration=Math.max(
 
-        110,
+    // Automatic page turns are slower and smoother.
 
-        PAGE_TURN_DURATION*Math.abs(target-from)
+    let duration=automatic
 
-    );
+        ? AUTO_TURN_DURATION
+
+        : Math.max(
+            110,
+            PAGE_TURN_DURATION*Math.abs(target-from)
+        );
+
+
+    // Separate easing for automatic and finger turns.
+
+    let easing=automatic
+
+        ? 'ease-in-out'
+
+        : 'cubic-bezier(.2,.65,.3,1)';
 
 
     function complete(){
@@ -1493,8 +1523,9 @@ function finishTurn(commit){
 
         {
 
-            duration:850,
-easing:'ease-in-out'
+            duration:duration,
+
+            easing:easing,
 
             fill:'forwards'
 
@@ -1516,6 +1547,8 @@ easing:'ease-in-out'
         {
 
             duration:duration,
+
+            easing:automatic?'ease-in-out':'linear',
 
             fill:'forwards'
 
@@ -1585,7 +1618,9 @@ async function showPhoto(n){
 
     paintTurn(0);
 
-    finishTurn(true);
+    // True enables the slower automatic animation.
+
+    finishTurn(true,true);
 
 }
 
@@ -1740,7 +1775,27 @@ stage.addEventListener('pointerup',e=>{
 
         if(Math.abs(dx)>=width*SWIPE_THRESHOLD){
 
-            showPhoto(current+(dx<0?1:-1));
+            let d=dx<0?1:-1;
+
+            if(setupTurn(d,current+d)){
+
+                paintTurn(
+                    Math.abs(dx)/(width*DRAG_DISTANCE)
+                );
+
+                let token=++turnToken;
+
+                busy=true;
+
+                preparePage(newPage).then(ready=>{
+
+                    if(token!==turnToken)return;
+
+                    finishTurn(ready,false);
+
+                });
+
+            }
 
         }
 
@@ -1784,7 +1839,7 @@ stage.addEventListener('pointerup',e=>{
 
     if(!commit){
 
-        finishTurn(false);
+        finishTurn(false,false);
 
         return;
 
@@ -1801,7 +1856,7 @@ stage.addEventListener('pointerup',e=>{
 
         if(token!==turnToken)return;
 
-        finishTurn(ready);
+        finishTurn(ready,false);
 
     });
 
@@ -1822,7 +1877,7 @@ function cancelGesture(){
 
     if(oldPage){
 
-        finishTurn(false);
+        finishTurn(false,false);
 
     }else{
 
